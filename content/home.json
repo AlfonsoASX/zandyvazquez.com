@@ -1,0 +1,300 @@
+{
+    "site": {
+        "lang": "es",
+        "title": "Coaching Center — Zandy Vázquez"
+    },
+    "whatsapp": {
+        "phone_e164": "+524772866379",
+        "base_url": "https://wa.me/524772866379",
+        "message_default": "Hola, quiero iniciar mi transformación y recibir información sobre los programas de Zandy Coach",
+        "url_default": "https://wa.me/524772866379?text=Hola%2C%20quiero%20iniciar%20mi%20transformaci%C3%B3n%20y%20recibir%20informaci%C3%B3n%20sobre%20los%20programas%20de%20Zandy%20Coach"
+    },
+    "assets": {
+        "logo_hero": "assets/logo.png",
+        "logo_portada": "assets/logo2.png"
+    },
+    "intro_hero": {
+        "enabled": true,
+        "section_id": "intro-hero",
+        "logo_src": "assets/logo.png",
+        "logo_alt": "Logotipo de la marca"
+    },
+    "portada": {
+        "section_id": "portada-hero",
+        "logo_src": "assets/logo2.png",
+        "logo_alt": "Logotipo de la marca",
+        "logo_width_percent": 50,
+        "h1": "Transforma tu cuerpo y tu mente con Zandy Vázquez.",
+        "p": "Alcanza tus metas de salud física y paz mental. A través de mis programas \nde bienestar y entrenamiento diseñados específicamente para mujeres.",
+        "cta": {
+            "text": "¡Empieza tu cambio ahora!",
+            "url": "https://wa.me/524772866379?text=Hola%2C%20quiero%20iniciar%20mi%20transformaci%C3%B3n%20y%20recibir%20informaci%C3%B3n%20sobre%20los%20programas%20de%20Zandy%20Coach",
+            "target": "_blank"
+        },
+        "note": "Ingresa haciendo clic en el botón de arriba, te veo al otro lado."
+    },
+    "about": {
+        "section_class": "pqz-section",
+        "pretitle": "Tu coach, tu acompañamiento",
+        "title": "¿Por qué Zandy Vázquez es la mejor opción para ti?",
+        "description_html": "En <strong>Coaching Center by Zandy Vázquez</strong> te ofrecemos un enfoque integral\n        de bienestar que va más allá del ejercicio.\n        No se trata solo de bajar de talla, sino de construir una relación más sana con tu cuerpo y tu mente.",
+        "instagram": {
+            "title": "Mira cómo entrenamos (1 min)",
+            "subtitle": "Rutinas reales, técnica segura y resultados visibles.",
+            "permalink": "https://www.instagram.com/reel/CzL72wuOVyc/",
+            "link_text": "Ver en Instagram"
+        },
+        "benefits": [
+            {
+                "title": "Planes verdaderamente personalizados",
+                "text": "Adaptamos tu entrenamiento según tu nivel, horarios y tiempo. Tú no te ajustas al plan, el plan se ajusta a ti."
+            },
+            {
+                "title": "Nutrición flexible, sin castigos",
+                "text": "Diseñamos una alimentación que encaja contigo: real, sostenible, sin culpas y sin prohibiciones."
+            },
+            {
+                "title": "Comunidad y apoyo constante",
+                "text": "No caminas sola. Tienes seguimiento, motivación y una comunidad que vive lo mismo que tú."
+            }
+        ],
+        "cta": {
+            "text": "Quiero que Zandy sea mi coach",
+            "url": "https://wa.me/524772866379?text=Hola%2C%20quiero%20iniciar%20mi%20transformaci%C3%B3n%20y%20recibir%20informaci%C3%B3n%20sobre%20los%20programas%20de%20Zandy%20Coach",
+            "target": "_blank"
+        }
+    },
+    "social_proof": {
+        "section_id": "prueba-social",
+        "featured": {
+            "title": "Historias reales, resultados increíbles",
+            "toggle_button_text": "Ver transformación",
+            "toggle_button_text_alt": "Ver antes",
+            "cta_text": "Iniciar mi transformación",
+            "cta_url": "https://wa.me/524772866379?text=Hola%2C%20quiero%20iniciar%20mi%20transformaci%C3%B3n%20y%20recibir%20informaci%C3%B3n%20sobre%20los%20programas%20de%20Zandy%20Coach",
+            "cta_target": "_blank"
+        },
+        "testimonials": [
+            {
+                "name": "Araceli",
+                "before": "assets/casos/araceli_antes.png",
+                "after": "assets/casos/araceli_despues.png",
+                "story": "Hola mi nombre es araceli Yo ya llevo casi 3 años con entrenamiento en línea y alimentación. La razón por la que siguo con zandy .Es por que me eh sentido muy apoyada por ella no solo en los entrenamientos si no mentalmente por que me a ayudado a tener buena relación con los alimentos y saber que todo es un  Proceso que con constancia y disciplina podremos llegar a nuestro objetivo. Amar cada uno de mi procesos ."
+            },
+            {
+                "name": "Bere",
+                "before": "assets/casos/bere_antes.png",
+                "after": "assets/casos/bere_despues.png",
+                "story": "Hola mi nombre es Bere Soto tengo 31 años tengo dos hijos estoy con Zandy desde hace ya casi 7 años el ejercicio me ayudado mucho tanto físico como emocionalmente cuando inicié a entrenar con Zandy fue porque no me gustaba mi cuerpo y tenía muchas críticas de él y fui conociendo su sistema de entrenamiento y cada día me gustaba más como me veía y me sentía cuando empezó a traer talleres asistía y gracias a eso me fui conociendo más y aceptando mi cuerpo ahora ya no entreno solo por mi físico si no también por mi salud emocional y mental cada día me siento más fuerte orgullosa de todo lo que he logrado de la mano de Zandy Vázquez"
+            },
+            {
+                "name": "Persona 1.",
+                "before": "assets/casos/persona1_antes.png",
+                "after": "assets/casos/persona1_despues.png",
+                "story": "Hola Zandy buenas tardes, te escribo solo para compartirte una fotito de mi avance.\nLa primera es de Febrero, cuando decidi comenzar a entrenar y la ultima es de la semana pasada.\nGracias por todo el apoyo, la motivación y las herramientas para hacer cambios en la mentalidad y en la vida"
+            },
+            {
+                "name": "Persona 2.",
+                "before": "assets/casos/persona2_antes.png",
+                "after": "assets/casos/persona2_despues.png",
+                "story": "Dios y el universo puso a ZANDY en mi camino…\nGracias a ella vi la vida de otra forma, siempre le digo que a mí me cambió el “chip”\nTengo una patología llamada hipotiroidismo, la cual me detectaron hace un rato …\nLo que me llevó a pensar que yo estaría gorda de por vida y en pocas palabras me deje y me descuide, física y mentalmente …\nPor circunstancias de la vida llegué con ella para voltearme a ver, pensar en mí y hacer las cosas para mi\nLos cambios que empecé a notar fueron prontos, el plan que me dio como inicio para mi fue súper práctico, sencillo y nada costoso $\n\nLo que me ha llevado a continuar con ella por más de 3 años, Gracias a ZANDY hoy tengo una mejor calidad de vida, hoy existe en mi un amor propio, una consciencia para una mejor calidad de vida, hay balance, hay mejor mentalidad, físicamente estoy mejor, anímicamente también …\n\nAdemás no solo es dieta y ejercicio, con ella es ir mas alla, nos ayuda con temas de salud, de espiritualidad, de psicología, de lesiones musculares, de energía, de alimentación, de amor y desamor"
+            },
+            {
+                "name": "Persona 3.",
+                "before": "assets/casos/persona3_antes.png",
+                "after": "assets/casos/persona3_despues.png",
+                "story": "Testimonio pendiente"
+            },
+            {
+                "name": "Persona 4.",
+                "before": "assets/casos/persona4_antes.png",
+                "after": "assets/casos/persona4_despues.png",
+                "story": "Testimonio pendiente"
+            }
+        ]
+    },
+    "community": {
+        "section_id": "comunidad",
+        "headline_html": "ÚNETE A NUESTRA COMUNIDAD DE MÁS DE<br><span id=\"counter\" class=\"counter\">0</span><br>MUJERES TRANSFORMADAS",
+        "counter": {
+            "target": "1000",
+            "duration_ms": 12600,
+            "threshold": 0.35
+        },
+        "leads_html": [
+            "En <strong>Coaching Center by Zandy Vázquez</strong>, ya hemos impactado la vida de más de <strong>1,000 mujeres</strong> que confían en nuestros programas para mejorar su salud y bienestar.",
+            "Entrenamiento exclusivo para mujeres.<br>Glúteo más grande y abdomen más plano.",
+            "Clases grupales para principiantes y avanzadas.",
+            "<strong>Precios:</strong><br> $590/mes · $175/semana · $50 inscripción · $400 nutrición"
+        ]
+    },
+    "locations": [
+        {
+            "key": "torres",
+            "card": {
+                "video_badge": "Entrenamiento",
+                "video_src": "assets/video1.mp4",
+                "video_poster": "assets/sucursal-torres.jpg",
+                "title": "Centro Torres Landa",
+                "schedule_html": "<strong>Horarios:</strong><br> Lunes, Martes, Miércoles y Viernes: <br>8:20 am · 6:20 pm y 7:40 pm <br>Jueves <br> 8:20 am y 6:40 pm",
+                "address": "Torres Landa #4202, Col. Azteca, León, Gto.",
+                "maps_url": "https://maps.app.goo.gl/VQM7sp8H5c6CA4Lm6?g_st=com.google.maps.preview.copy",
+                "maps_text": "Ver en Maps"
+            },
+            "modal": {
+                "id": "modal-torres",
+                "title": "Sucursal Torres Landa",
+                "p": "Entrenamiento seguro y exclusivo para mujeres. Glúteo más grande, abdomen más plano y resultados\n        reales desde el primer mes.",
+                "list": [
+                    "$50 inscripción (si solo vas de visita no pagas inscripción).",
+                    "$590 el mes · $175 la semana (4 días).",
+                    "$400 consulta de nutrición con seguimiento.",
+                    "Clases grupales para distintos niveles: enfoque en masa muscular y pérdida de grasa.",
+                    "Sin tés ni pastillas milagrosas. No se venden Herbalife u Omnilife.",
+                    "Horarios: Lun, Mar, Mié, Vie · 8:20 am · 6:20 pm · 7:40 pm · Jue · 8:20 am · 6:20 pm."
+                ]
+            }
+        },
+        {
+            "key": "presitas",
+            "card": {
+                "video_badge": "Comunidad",
+                "video_src": "assets/video2.mp4",
+                "video_poster": "assets/sucursal-presitas.jpg",
+                "title": "Centro Presitas",
+                "schedule_html": "<strong>Horarios:</strong><br> Lunes, Martes, Miércoles y Viernes <br> 9:20 am · 7:40 am · 6:20 pm y 7:40 pm<br> Jueves <br> 8:20 am y 7:40 pm",
+                "address": "Presa La Llave 104, Las Presitas del Consuelo, León, Gto.",
+                "maps_url": "https://maps.app.goo.gl/7Vxo4fMDKa5k3VNf6",
+                "maps_text": "Ver en Maps"
+            },
+            "modal": {
+                "id": "modal-presitas",
+                "title": "Sucursal Presitas",
+                "p": "Entrenamiento grupal para principiantes y avanzadas, con enfoque en masa muscular y pérdida de grasa,\n        en un espacio seguro solo para mujeres.",
+                "list": [
+                    "$590 el mes · $175 la semana.",
+                    "$50 inscripción o $50 por visita si solo vas a una clase.",
+                    "$400 consulta de nutrición con seguimiento.",
+                    "Horarios: Lun, Mar, Mié, Vie · 8:20 am · 9:40 am · 6:20 pm · 7:40 pm · Jue · 8:20 am · 7:40 pm.",
+                    "Resultados desde el primer mes, sin productos milagro."
+                ]
+            }
+        },
+        {
+            "key": "villas",
+            "card": {
+                "video_badge": "Resultados",
+                "video_src": "assets/video3.mp4",
+                "video_poster": "assets/sucursal-villas.jpg",
+                "title": "Centro Villas de San Juan",
+                "schedule_html": "<strong>Horarios:</strong> <br>Lunes a Viernes <br> 8:20 am y 6:40 pm",
+                "address": "Blvd. Villas de San Juan #1120, León, Gto.",
+                "maps_url": "https://maps.app.goo.gl/TYhmG5oTRdUzC66x8?g_st=com.google.maps.preview.copy",
+                "maps_text": "Ver en Maps"
+            },
+            "modal": {
+                "id": "modal-villas",
+                "title": "Sucursal Villas de San Juan",
+                "p": "Entrenamiento seguro y exclusivo para mujeres, con foco en glúteos y abdomen, y acompañamiento\n        constante para que no entrenes sola.",
+                "list": [
+                    "$590 el mes · $175 la semana.",
+                    "$50 inscripción (las visitas pagan solo $50 por clase).",
+                    "$400 consulta de nutrición con seguimiento.",
+                    "Horarios: Lun, Mar, Mié, Vie · 8:20 am · 6:20 pm · 7:40 pm.",
+                    "Clases para principiantes, intermedias y avanzadas. Sin tés ni pastillas milagro."
+                ]
+            }
+        }
+    ],
+    "programs": {
+        "section_id": "programas",
+        "kicker": "Elige cómo quieres trabajar con Zandy",
+        "title": "Programas pensados para tu cuerpo, tu mente y tu estilo de vida",
+        "intro": "No son retos de moda. Son programas reales de entrenamiento y nutrición\n          que se adaptan a ti, para que puedas ver resultados y sostenerlos en el tiempo.",
+        "items": [
+            {
+                "key": "online_full",
+                "badge": {
+                    "text": "En línea",
+                    "style": "online"
+                },
+                "tag": "Más popular",
+                "image": {
+                    "src": "assets/prog-online.jpg",
+                    "alt": "Entrenamiento en línea con Zandy"
+                },
+                "title_html": "Nutrición + Entrenamiento en línea<br><br>$749.00 - mensual",
+                "subtitle": "Glúteos más firmes y abdomen más plano sin salir de casa.",
+                "bullets": [
+                    "Entrenamientos en casa enfocados a desarrollo muscular y pérdida de grasa.",
+                    "Rutinas pregrabadas para que entrenes a tu ritmo y según tu nivel.",
+                    "Plan de alimentación personalizado a tu objetivo (bajar grasa o ganar masa).",
+                    "Guías de alimentos, tips prácticos y recetas fáciles.",
+                    "Comunidad privada y contacto cercano por WhatsApp.",
+                    "Sesiones en vivo con temas de valor y entrenamientos guiados."
+                ],
+                "result_html": "<strong>Recompensas:</strong> menos grasa, mejor composición corporal y menos estrés.",
+                "cta": {
+                    "text": "Quiero info del programa en línea",
+                    "url": "https://wa.me/524772866379?text=Hola%2C%20quiero%20iniciar%20mi%20transformaci%C3%B3n%20a%20trav%C3%A9s%20del%20programa%20en%20l%C3%ADnea",
+                    "target": "_blank"
+                }
+            },
+            {
+                "key": "online_training",
+                "badge": {
+                    "text": "Solo entrenamiento",
+                    "style": "presencial"
+                },
+                "image": {
+                    "src": "assets/presencial.jpg",
+                    "alt": "Entrenamiento presencial exclusivo para mujeres"
+                },
+                "title_html": "Entrenamiento en línea solo para mujeres<br><br>$399.00 - mensual",
+                "subtitle": "Entrena desde casa y a tu ritmo, con Zandy.",
+                "bullets": [
+                    "Clases pregrabadas para tomar a la hora que tu quieras.",
+                    "Rutinas planeadas para zonas específicas: glúteo, abdomen, pierna, etc.",
+                    "Acompañamiento con zandy para cuidar tu técnica y evitar lesiones.",
+                    "Niveles: Principiante, Intermedio y Avanzado.",
+                    "Acceso a nuestras comunidades privadas de Facebook y Whats app para mantenerte motivada."
+                ],
+                "result_html": "<strong>Recompensas:</strong> resultados desde el primer mes y más confianza en tu cuerpo.",
+                "cta": {
+                    "text": "Quiero entrenar desde casa",
+                    "url": "https://wa.me/524772866379?text=Hola%2C%20quiero%20iniciar%20mi%20transformaci%C3%B3n%20a%20trav%C3%A9s%20del%20programa%20desde%20casa",
+                    "target": "_blank"
+                }
+            },
+            {
+                "key": "nutrition",
+                "badge": {
+                    "text": "Nutrición",
+                    "style": "nutri"
+                },
+                "image": {
+                    "src": "assets/prog-nutricion.jpg",
+                    "alt": "Consultas de nutrición con Zandy"
+                },
+                "title_html": "Consultas de nutrición en linea o presencial <br><br>$499.00 - mensual",
+                "subtitle": "Come rico, mejora tu energía y cuida tu salud sin dietas extremas.",
+                "bullets": [
+                    "Evaluación de tu situación actual y de tus objetivos.",
+                    "Plan de alimentación realista, sin productos milagro ni restricciones absurdas.",
+                    "Ajustes periódicos según tu progreso.",
+                    "Educación nutricional para que entiendas qué comer y por qué."
+                ],
+                "result_html": "<strong>Recompensas:</strong> mejor digestión, más energía y relación más sana con la comida.",
+                "cta": {
+                    "text": "Quiero agendar una consulta",
+                    "url": "https://wa.me/524772866379?text=Hola%2C%20quiero%20una%20consulta%20de%20nutrici%C3%B3n",
+                    "target": "_blank"
+                }
+            }
+        ]
+    },
+    "scripts": {
+        "keep_existing": true,
+        "notes": "La idea es NO editar tus scripts desde el panel. Solo contenido y assets."
+    }
+}
