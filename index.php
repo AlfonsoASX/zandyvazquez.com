@@ -44,10 +44,44 @@ function wa_url(array $wa, string $message = ''): string {
   return $base . '?text=' . rawurlencode($msg);
 }
 
+function template_text(string $template, array $vars): string {
+  foreach ($vars as $key => $value) {
+    $template = str_replace('{' . $key . '}', (string)$value, $template);
+  }
+  return $template;
+}
+
+function root_asset_url(string $path): string {
+  $path = trim($path);
+  if ($path === '' || preg_match('#^(https?:)?//#', $path)) return $path;
+  return '/' . ltrim($path, '/');
+}
+
+function edit_attrs(string $path, string $type, string $label, array $extra = []): string {
+  $attrs = [
+    'data-edit-path' => $path,
+    'data-edit-type' => $type,
+    'data-edit-label' => $label,
+  ];
+  foreach ($extra as $key => $value) {
+    if ($value !== '') $attrs[$key] = $value;
+  }
+
+  $out = '';
+  foreach ($attrs as $key => $value) {
+    $out .= ' ' . $key . '="' . e($value) . '"';
+  }
+  return $out;
+}
+
 $data = get_json(__DIR__ . '/content/home.json');
+$isEditorPreview = isset($_GET['editor']);
 
 $lang  = (string)($data['site']['lang'] ?? 'es');
 $title = (string)($data['site']['title'] ?? '');
+$siteAssets = $data['site']['assets'] ?? [];
+$pageAssets = $data['assets'] ?? [];
+$ui = $data['ui'] ?? [];
 
 $wa = $data['whatsapp'] ?? [];
 
@@ -67,6 +101,12 @@ $counter = $comm['counter'] ?? [];
 $counterTarget = (int)($counter['target'] ?? 1000);
 $counterDuration = (int)($counter['duration_ms'] ?? 12600);
 $counterThreshold = (float)($counter['threshold'] ?? 0.35);
+$socBeforeLabel = (string)($soc['before_label'] ?? '');
+$socAfterLabel = (string)($soc['after_label'] ?? '');
+$socDefaultName = (string)($soc['default_name'] ?? '');
+$socDefaultStory = (string)($soc['default_story'] ?? '');
+$blankTarget = (string)($ui['blank_target'] ?? '_blank');
+$externalRel = (string)($ui['external_link_rel'] ?? 'noopener');
 
 ?>
 <!doctype html>
@@ -77,10 +117,19 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title><?= e($title) ?></title>
 
-  <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Icons opcionales -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <?php if (!empty($siteAssets['bootstrap_css'])): ?>
+  <link href="<?= e($siteAssets['bootstrap_css']) ?>" rel="stylesheet">
+  <?php endif; ?>
+  <?php if (!empty($siteAssets['fontawesome_css'])): ?>
+  <link href="<?= e($siteAssets['fontawesome_css']) ?>" rel="stylesheet">
+  <?php endif; ?>
+  <style>
+    :root {
+      --portada-bg: url('<?= e(root_asset_url((string)($pageAssets['background_portada'] ?? ''))) ?>');
+      --portada-bg-mobile: url('<?= e(root_asset_url((string)($pageAssets['background_portada_mobile'] ?? ''))) ?>');
+      --community-bg: url('<?= e(root_asset_url((string)($pageAssets['background_community'] ?? ''))) ?>');
+    }
+  </style>
   <!-- Estilos propios -->
   <link href="css/styles.css" rel="stylesheet">
 </head>
@@ -93,21 +142,25 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
 
   <!-- HERO a pantalla completa -->
   <?php if (!isset($intro['enabled']) || $intro['enabled']): ?>
-  <section id="<?= e($intro['section_id'] ?? 'intro-hero') ?>" class="hero-full" role="banner" aria-label="Portada con logotipo centrado">
-    <img src="<?= e($intro['logo_src'] ?? 'assets/logo.png') ?>" alt="<?= e($intro['logo_alt'] ?? 'Logotipo de la marca') ?>" class="hero-logo">
+  <section id="<?= e($intro['section_id'] ?? 'intro-hero') ?>" class="hero-full" role="banner" aria-label="<?= e($intro['aria_label'] ?? '') ?>">
+    <?php if (!empty($intro['logo_src'])): ?>
+      <img src="<?= e($intro['logo_src']) ?>" alt="<?= e($intro['logo_alt'] ?? '') ?>" class="hero-logo"<?= edit_attrs('intro_hero.logo_src', 'image', 'Logo intro', ['data-edit-alt-path' => 'intro_hero.logo_alt']) ?>>
+    <?php endif; ?>
   </section>
   <?php endif; ?>
 
   <!-- =======================
        PORTADA / CARROUSEL
   ======================== -->
-  <section id="<?= e($port['section_id'] ?? 'portada-hero') ?>" class="screen-hero portada-hero" aria-label="Portada Zandy">
+  <section id="<?= e($port['section_id'] ?? 'portada-hero') ?>" class="screen-hero portada-hero" aria-label="<?= e($port['aria_label'] ?? '') ?>">
     <div class="portada-content">
-      <img src="<?= e($port['logo_src'] ?? 'assets/logo2.png') ?>" alt="<?= e($port['logo_alt'] ?? 'Logotipo de la marca') ?>" class="" width="<?= e((string)($port['logo_width_percent'] ?? 50)) ?>%"> <br><br>
+      <?php if (!empty($port['logo_src'])): ?>
+        <img src="<?= e($port['logo_src']) ?>" alt="<?= e($port['logo_alt'] ?? '') ?>" class="" width="<?= e((string)($port['logo_width_percent'] ?? 50)) ?>%"<?= edit_attrs('portada.logo_src', 'image', 'Logo portada', ['data-edit-alt-path' => 'portada.logo_alt']) ?>> <br><br>
+      <?php endif; ?>
 
-      <h1><?= e($port['h1'] ?? '') ?></h1>
+      <h1<?= edit_attrs('portada.h1', 'text', 'Título portada') ?>><?= e($port['h1'] ?? '') ?></h1>
 
-      <p>
+      <p<?= edit_attrs('portada.p', 'text', 'Texto portada') ?>>
         <?= nl2br(e($port['p'] ?? '')) ?>
       </p>
 
@@ -115,8 +168,10 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
         $portCta = $port['cta'] ?? [];
         $portCtaUrl = (string)($portCta['url'] ?? wa_url($wa));
       ?>
-      <a href="<?= e($portCtaUrl) ?>" target="<?= e($portCta['target'] ?? '_blank') ?>" class="cta-btn"><?= e($portCta['text'] ?? '¡Empieza tu cambio ahora!') ?></a>
-      <p class="note"><?= e($port['note'] ?? '') ?></p>
+      <?php if ($portCtaUrl !== '#' && !empty($portCta['text'])): ?>
+        <a href="<?= e($portCtaUrl) ?>" target="<?= e($portCta['target'] ?? $blankTarget) ?>" class="cta-btn"<?= edit_attrs('portada.cta.text', 'link', 'Botón portada', ['data-edit-url-path' => 'portada.cta.url']) ?>><?= e($portCta['text']) ?></a>
+      <?php endif; ?>
+      <p class="note"<?= edit_attrs('portada.note', 'text', 'Nota portada') ?>><?= e($port['note'] ?? '') ?></p>
     </div>
   </section>
 
@@ -126,21 +181,21 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
 
     <!-- Contenido -->
     <div class="pqz-content center">
-      <span class="pqz-pretitle center"><b><?= e($about['pretitle'] ?? '') ?></b></span>
+      <span class="pqz-pretitle center"<?= edit_attrs('about.pretitle', 'text', 'Pretítulo about') ?>><b><?= e($about['pretitle'] ?? '') ?></b></span>
 
-      <h2 class="pqz-title center">
+      <h2 class="pqz-title center"<?= edit_attrs('about.title', 'text', 'Título about') ?>>
         <?= e($about['title'] ?? '') ?>
       </h2>
 
-      <p class="pqz-description center">
+      <p class="pqz-description center"<?= edit_attrs('about.description_html', 'html', 'Descripción about') ?>>
         <?= safe_html((string)($about['description_html'] ?? '')) ?>
       </p>
 
       <!-- Video IG (Prueba social) -->
       <div class="pqz-media">
         <div class="pqz-media-head">
-          <h3 class="pqz-media-title"><?= e($ig['title'] ?? 'Mira cómo entrenamos (1 min)') ?></h3>
-          <p class="pqz-media-sub"><?= e($ig['subtitle'] ?? '') ?></p>
+          <h3 class="pqz-media-title"<?= edit_attrs('about.instagram.title', 'text', 'Título Instagram') ?>><?= e($ig['title'] ?? '') ?></h3>
+          <p class="pqz-media-sub"<?= edit_attrs('about.instagram.subtitle', 'text', 'Subtítulo Instagram') ?>><?= e($ig['subtitle'] ?? '') ?></p>
         </div>
 
         <div class="pqz-insta-card">
@@ -152,24 +207,29 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
         </div>
 
         <div class="pqz-media-actions">
-          <a class="pqz-ig-link" href="<?= e($ig['permalink'] ?? '#') ?>" target="_blank" rel="noopener">
-            <?= e($ig['link_text'] ?? 'Ver en Instagram') ?>
-          </a>
+          <?php if (!empty($ig['permalink']) && !empty($ig['link_text'])): ?>
+            <a class="pqz-ig-link" href="<?= e($ig['permalink']) ?>" target="<?= e($blankTarget) ?>" rel="<?= e($externalRel) ?>"<?= edit_attrs('about.instagram.link_text', 'link', 'Link Instagram', ['data-edit-url-path' => 'about.instagram.permalink']) ?>>
+              <?= e($ig['link_text']) ?>
+            </a>
+          <?php endif; ?>
         </div>
       </div>
 
       <!-- Tarjetas -->
       <div class="pqz-benefits">
-        <?php foreach (($benefits ?: []) as $b): ?>
+        <?php foreach (($benefits ?: []) as $i => $b): ?>
           <div class="pqz-box">
-            <h3><?= e($b['title'] ?? '') ?></h3>
-            <p><?= e($b['text'] ?? '') ?></p>
+            <h3<?= edit_attrs('about.benefits.' . $i . '.title', 'text', 'Beneficio ' . ($i + 1) . ' título') ?>><?= e($b['title'] ?? '') ?></h3>
+            <p<?= edit_attrs('about.benefits.' . $i . '.text', 'text', 'Beneficio ' . ($i + 1) . ' texto') ?>><?= e($b['text'] ?? '') ?></p>
           </div>
         <?php endforeach; ?>
       </div>
 
       <?php $aboutCta = $about['cta'] ?? []; ?>
-      <a href="<?= e($aboutCta['url'] ?? wa_url($wa)) ?>" target="<?= e($aboutCta['target'] ?? '_blank') ?>" class="pqz-main-btn"><?= e($aboutCta['text'] ?? 'Quiero que Zandy sea mi coach') ?></a>
+      <?php $aboutCtaUrl = (string)($aboutCta['url'] ?? wa_url($wa)); ?>
+      <?php if ($aboutCtaUrl !== '#' && !empty($aboutCta['text'])): ?>
+        <a href="<?= e($aboutCtaUrl) ?>" target="<?= e($aboutCta['target'] ?? $blankTarget) ?>" class="pqz-main-btn"<?= edit_attrs('about.cta.text', 'link', 'Botón about', ['data-edit-url-path' => 'about.cta.url']) ?>><?= e($aboutCta['text']) ?></a>
+      <?php endif; ?>
     </div>
 
   </section>
@@ -180,27 +240,41 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
 
 
 
-  <section id="<?= e($soc['section_id'] ?? 'prueba-social') ?>" class="ps-section" aria-label="Historias de éxito">
+  <section id="<?= e($soc['section_id'] ?? 'prueba-social') ?>" class="ps-section" aria-label="<?= e($soc['aria_label'] ?? '') ?>">
     <div class="ps-container">
 
       <!-- Caso destacado (se alimenta con el primer tile por JS) -->
       <div class="ps-featured">
         <div class="ba-card"
-          data-before="<?= e($testimonials[0]['before'] ?? 'assets/casos/araceli_antes.png') ?>"
-          data-after="<?= e($testimonials[0]['after'] ?? 'assets/casos/araceli_despues.png') ?>">
-          <img class="ba-img" src="<?= e($testimonials[0]['before'] ?? 'assets/casos/araceli_antes.png') ?>" alt="Transformación - Antes">
+          data-before="<?= e($testimonials[0]['before'] ?? '') ?>"
+          data-after="<?= e($testimonials[0]['after'] ?? '') ?>">
+          <?php
+            $featuredName = (string)($testimonials[0]['name'] ?? $socDefaultName);
+            $featuredAlt = template_text((string)($soc['featured_alt_template'] ?? ''), [
+              'name' => $featuredName,
+              'state' => $socBeforeLabel,
+            ]);
+          ?>
+          <?php if (!empty($testimonials[0]['before'])): ?>
+            <img class="ba-img" src="<?= e($testimonials[0]['before']) ?>" alt="<?= e($featuredAlt) ?>"<?= edit_attrs('social_proof.testimonials.0.before', 'image', 'Caso destacado antes', ['data-edit-alt-path' => 'social_proof.featured_alt_template', 'data-edit-after-path' => 'social_proof.testimonials.0.after', 'data-edit-name-path' => 'social_proof.testimonials.0.name', 'data-edit-story-path' => 'social_proof.testimonials.0.story']) ?>>
+          <?php endif; ?>
           <span class="ba-flash" aria-hidden="true"></span>
-          <span class="ba-badge">Antes</span>
+          <span class="ba-badge"><?= e($socBeforeLabel) ?></span>
         </div>
 
         <div class="ps-copy">
-          <h3><?= e($soc['featured']['title'] ?? 'Historias reales, resultados increíbles') ?></h3>
+          <h3<?= edit_attrs('social_proof.featured.title', 'text', 'Título testimonios') ?>><?= e($soc['featured']['title'] ?? '') ?></h3>
 
           <p class="ps-meta" id="psMeta"></p>
 
           <div class="ps-cta">
-            <button class="btn-outline" data-action="toggle-ba"><?= e($soc['featured']['toggle_button_text'] ?? 'Ver transformación') ?></button>
-            <a class="btn-pink" href="<?= e($soc['featured']['cta_url'] ?? wa_url($wa)) ?>" target="<?= e($soc['featured']['cta_target'] ?? '_blank') ?>"><?= e($soc['featured']['cta_text'] ?? 'Iniciar mi transformación') ?></a>
+            <?php if (!empty($soc['featured']['toggle_button_text'])): ?>
+              <button class="btn-outline" data-action="toggle-ba"<?= edit_attrs('social_proof.featured.toggle_button_text', 'text', 'Botón transformación') ?>><?= e($soc['featured']['toggle_button_text']) ?></button>
+            <?php endif; ?>
+            <?php $socCtaUrl = (string)($soc['featured']['cta_url'] ?? wa_url($wa)); ?>
+            <?php if ($socCtaUrl !== '#' && !empty($soc['featured']['cta_text'])): ?>
+              <a class="btn-pink" href="<?= e($socCtaUrl) ?>" target="<?= e($soc['featured']['cta_target'] ?? $blankTarget) ?>"<?= edit_attrs('social_proof.featured.cta_text', 'link', 'Botón CTA testimonios', ['data-edit-url-path' => 'social_proof.featured.cta_url']) ?>><?= e($soc['featured']['cta_text']) ?></a>
+            <?php endif; ?>
           </div>
         </div>
 
@@ -208,16 +282,23 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
 
       <!-- Mosaico (mini-casos) -->
       <div id="mas-historias" class="ps-mosaic">
-        <?php foreach (($testimonials ?: []) as $t): ?>
+        <?php foreach (($testimonials ?: []) as $i => $t): ?>
+          <?php
+            $tileName = (string)($t['name'] ?? $socDefaultName);
+            $tileAria = template_text((string)($soc['tile_aria_template'] ?? ''), ['name' => $tileName]);
+            $tileAlt = template_text((string)($soc['tile_alt_template'] ?? ''), ['name' => $tileName]);
+          ?>
           <button
             class="ps-tile"
             data-before="<?= e($t['before'] ?? '') ?>"
             data-after="<?= e($t['after'] ?? '') ?>"
-            aria-label="Transformación de <?= e($t['name'] ?? 'Historia') ?> (tocar para ver después)"
-            data-name="<?= e($t['name'] ?? 'Historia') ?>"
+            aria-label="<?= e($tileAria) ?>"
+            data-name="<?= e($tileName) ?>"
             data-story="<?= e($t['story'] ?? '') ?>">
-            <img src="<?= e($t['before'] ?? '') ?>" alt="<?= e(($t['name'] ?? 'testimonio') . '_antes') ?>">
-            <span class="ps-tag">Antes</span>
+            <?php if (!empty($t['before'])): ?>
+              <img src="<?= e($t['before']) ?>" alt="<?= e($tileAlt) ?>"<?= edit_attrs('social_proof.testimonials.' . $i . '.before', 'image', 'Testimonio ' . ($i + 1) . ' antes', ['data-edit-after-path' => 'social_proof.testimonials.' . $i . '.after', 'data-edit-name-path' => 'social_proof.testimonials.' . $i . '.name', 'data-edit-story-path' => 'social_proof.testimonials.' . $i . '.story']) ?>>
+            <?php endif; ?>
+            <span class="ps-tag"<?= edit_attrs('social_proof.before_label', 'text', 'Etiqueta antes') ?>><?= e($socBeforeLabel) ?></span>
           </button>
         <?php endforeach; ?>
       </div>
@@ -229,13 +310,13 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
 
 
 
-  <section id="<?= e($comm['section_id'] ?? 'comunidad') ?>" class="comunidad-section" aria-label="Comunidad Zandy">
+  <section id="<?= e($comm['section_id'] ?? 'comunidad') ?>" class="comunidad-section" aria-label="<?= e($comm['aria_label'] ?? '') ?>">
     <div class="comunidad-wrap">
       <header class="comunidad-head">
-        <h2><?= safe_html((string)($comm['headline_html'] ?? '')) ?></h2>
+        <h2<?= edit_attrs('community.headline_html', 'html', 'Titular comunidad') ?>><?= safe_html((string)($comm['headline_html'] ?? '')) ?></h2>
 
-        <?php foreach (($comm['leads_html'] ?? []) as $lead): ?>
-          <p class="lead"><?= safe_html((string)$lead) ?></p>
+        <?php foreach (($comm['leads_html'] ?? []) as $i => $lead): ?>
+          <p class="lead"<?= edit_attrs('community.leads_html.' . $i, 'html', 'Texto comunidad ' . ($i + 1)) ?>><?= safe_html((string)$lead) ?></p>
         <?php endforeach; ?>
 
         <div class="com-actions">
@@ -243,48 +324,53 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
         </div>
       </header>
 
-      <section class="videos-section" aria-label="Videos de entrenamiento">
+      <?php $videos = $comm['videos'] ?? []; ?>
+      <section class="videos-section" aria-label="<?= e($videos['aria_label'] ?? '') ?>">
         <div class="videos-wrap">
 
           <header class="videos-head">
-            <h2 class="videos-title">Así se vive el entrenamiento</h2>
-            <p class="videos-sub">Rutinas reales, técnica segura y ambiente exclusivo para mujeres.</p>
+            <h2 class="videos-title"<?= edit_attrs('community.videos.title', 'text', 'Título videos') ?>><?= e($videos['title'] ?? '') ?></h2>
+            <p class="videos-sub"<?= edit_attrs('community.videos.subtitle', 'text', 'Subtítulo videos') ?>><?= e($videos['subtitle'] ?? '') ?></p>
           </header>
 
           <div class="videos-grid">
 
-            <?php foreach (($locs ?: []) as $loc):
+            <?php foreach (($locs ?: []) as $i => $loc):
               $card = $loc['card'] ?? [];
             ?>
               <article class="video-card">
-                <div class="video-badge"><?= e($card['video_badge'] ?? '') ?></div>
+                <div class="video-badge"<?= edit_attrs('locations.' . $i . '.card.video_badge', 'text', 'Badge sucursal ' . ($i + 1)) ?>><?= e($card['video_badge'] ?? '') ?></div>
                 <div class="video-frame">
+                  <?php if (!empty($card['video_src'])): ?>
                   <video
-                    src="<?= e($card['video_src'] ?? '') ?>"
+                    src="<?= e($card['video_src']) ?>"
                     poster="<?= e($card['video_poster'] ?? '') ?>"
                     playsinline
                     muted
                     loop
                     controls
-                    preload="metadata"></video>
+                    preload="metadata"<?= edit_attrs('locations.' . $i . '.card.video_src', 'video', 'Video sucursal ' . ($i + 1), ['data-edit-poster-path' => 'locations.' . $i . '.card.video_poster']) ?>></video>
+                  <?php endif; ?>
                 </div>
                 <div class="video-body">
-                  <h3 class="com-title"><?= e($card['title'] ?? '') ?></h3>
+                  <h3 class="com-title"<?= edit_attrs('locations.' . $i . '.card.title', 'text', 'Título sucursal ' . ($i + 1)) ?>><?= e($card['title'] ?? '') ?></h3>
 
                   <ul class="com-meta">
-                    <li><?= safe_html((string)($card['schedule_html'] ?? '')) ?></li>
+                    <li<?= edit_attrs('locations.' . $i . '.card.schedule_html', 'html', 'Horario sucursal ' . ($i + 1)) ?>><?= safe_html((string)($card['schedule_html'] ?? '')) ?></li>
                   </ul>
 
                   <br>
 
-                  <p class="com-address"><?= e($card['address'] ?? '') ?></p>
+                  <p class="com-address"<?= edit_attrs('locations.' . $i . '.card.address', 'text', 'Dirección sucursal ' . ($i + 1)) ?>><?= e($card['address'] ?? '') ?></p>
 
                   <div class="com-actions">
-                    <a href="<?= e($card['maps_url'] ?? '#') ?>"
-                      target="_blank" rel="noopener"
-                      class="com-btn com-btn-primary">
-                      <?= e($card['maps_text'] ?? 'Ver en Maps') ?>
-                    </a>
+                    <?php if (!empty($card['maps_url']) && !empty($card['maps_text'])): ?>
+                      <a href="<?= e($card['maps_url']) ?>"
+                        target="<?= e($blankTarget) ?>" rel="<?= e($externalRel) ?>"
+                        class="com-btn com-btn-primary"<?= edit_attrs('locations.' . $i . '.card.maps_text', 'link', 'Botón maps sucursal ' . ($i + 1), ['data-edit-url-path' => 'locations.' . $i . '.card.maps_url']) ?>>
+                        <?= e($card['maps_text']) ?>
+                      </a>
+                    <?php endif; ?>
                   </div>
                 </div>
               </article>
@@ -300,19 +386,19 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
 
 
   <!-- ===== Modales de detalle de sucursales ===== -->
-  <?php foreach (($locs ?: []) as $loc):
+  <?php foreach (($locs ?: []) as $i => $loc):
     $modal = $loc['modal'] ?? [];
     if (!($modal['id'] ?? null)) continue;
   ?>
     <div id="<?= e($modal['id']) ?>" class="com-modal" aria-hidden="true">
       <div class="com-modal-backdrop" data-close-modal></div>
       <div class="com-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="<?= e($modal['id']) ?>-title">
-        <button class="com-modal-close" type="button" data-close-modal>&times;</button>
-        <h3 id="<?= e($modal['id']) ?>-title"><?= e($modal['title'] ?? '') ?></h3>
-        <p><?= e($modal['p'] ?? '') ?></p>
+        <button class="com-modal-close" type="button" data-close-modal aria-label="<?= e($ui['close_modal_label'] ?? '') ?>"><?= safe_html((string)($ui['close_modal_text'] ?? ''), ['span']) ?></button>
+        <h3 id="<?= e($modal['id']) ?>-title"<?= edit_attrs('locations.' . $i . '.modal.title', 'text', 'Título modal sucursal ' . ($i + 1)) ?>><?= e($modal['title'] ?? '') ?></h3>
+        <p<?= edit_attrs('locations.' . $i . '.modal.p', 'text', 'Texto modal sucursal ' . ($i + 1)) ?>><?= e($modal['p'] ?? '') ?></p>
         <ul class="com-modal-list">
-          <?php foreach (($modal['list'] ?? []) as $li): ?>
-            <li><?= e($li) ?></li>
+          <?php foreach (($modal['list'] ?? []) as $j => $li): ?>
+            <li<?= edit_attrs('locations.' . $i . '.modal.list.' . $j, 'text', 'Lista modal sucursal ' . ($i + 1) . '.' . ($j + 1)) ?>><?= e($li) ?></li>
           <?php endforeach; ?>
         </ul>
       </div>
@@ -326,22 +412,24 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
 
 
   <!-- ===== Programas / Servicios ===== -->
-  <section id="<?= e($progs['section_id'] ?? 'programas') ?>" class="programas-section" aria-label="Programas de Zandy">
+  <section id="<?= e($progs['section_id'] ?? 'programas') ?>" class="programas-section" aria-label="<?= e($progs['aria_label'] ?? '') ?>">
     <div class="programas-wrap">
 
       <header class="programas-head">
-        <span class="programas-kicker"><?= e($progs['kicker'] ?? '') ?></span>
-        <h2><?= e($progs['title'] ?? '') ?></h2>
-        <p><?= nl2br(e($progs['intro'] ?? '')) ?></p>
+        <span class="programas-kicker"<?= edit_attrs('programs.kicker', 'text', 'Kicker programas') ?>><?= e($progs['kicker'] ?? '') ?></span>
+        <h2<?= edit_attrs('programs.title', 'text', 'Título programas') ?>><?= e($progs['title'] ?? '') ?></h2>
+        <p<?= edit_attrs('programs.intro', 'text', 'Intro programas') ?>><?= nl2br(e($progs['intro'] ?? '')) ?></p>
       </header>
 
       <div class="programas-grid">
 
-        <?php foreach (($progs['items'] ?? []) as $p):
+        <?php foreach (($progs['items'] ?? []) as $i => $p):
           $badge = $p['badge'] ?? [];
-          $img = $p['image'] ?? [];
+          $img = is_array($p['image'] ?? null) ? $p['image'] : [];
           $cta = $p['cta'] ?? [];
           $badgeStyle = (string)($badge['style'] ?? '');
+          $imgSrc = (string)($img['src'] ?? '');
+          $imgAlt = (string)($img['alt'] ?? '');
 
           // Clases existentes en tu HTML:
           // .prog-badge-online, .prog-badge-presencial, .prog-badge-nutri
@@ -351,30 +439,37 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
           if ($badgeStyle === 'nutri') $badgeClass .= ' prog-badge-nutri';
         ?>
           <article class="prog-card">
-            <div class="<?= e($badgeClass) ?>"><?= e($badge['text'] ?? '') ?></div>
-
-            <?php if (!empty($p['tag'])): ?>
-              <div class="prog-tag"><?= e($p['tag']) ?></div>
+            <?php if (!empty($badge['text'])): ?>
+              <div class="<?= e($badgeClass) ?>"<?= edit_attrs('programs.items.' . $i . '.badge.text', 'text', 'Badge programa ' . ($i + 1), ['data-edit-style-path' => 'programs.items.' . $i . '.badge.style']) ?>><?= e($badge['text']) ?></div>
             <?php endif; ?>
 
-            <div class="prog-media">
-              <img src="<?= e($img['src'] ?? '') ?>" alt="<?= e($img['alt'] ?? '') ?>" loading="lazy">
-            </div>
+            <?php if (!empty($p['tag'])): ?>
+              <div class="prog-tag"<?= edit_attrs('programs.items.' . $i . '.tag', 'text', 'Tag programa ' . ($i + 1)) ?>><?= e($p['tag']) ?></div>
+            <?php endif; ?>
 
-            <h3 class="prog-title"><?= safe_html((string)($p['title_html'] ?? ''), ['br','strong','b','em','i']) ?></h3>
-            <p class="prog-subtitle"><?= e($p['subtitle'] ?? '') ?></p>
+            <?php if ($imgSrc !== ''): ?>
+              <div class="prog-media">
+                <img src="<?= e($imgSrc) ?>" alt="<?= e($imgAlt) ?>" decoding="async"<?= edit_attrs('programs.items.' . $i . '.image.src', 'image', 'Imagen programa ' . ($i + 1), ['data-edit-alt-path' => 'programs.items.' . $i . '.image.alt']) ?>>
+              </div>
+            <?php endif; ?>
+
+            <h3 class="prog-title"<?= edit_attrs('programs.items.' . $i . '.title_html', 'html', 'Título programa ' . ($i + 1)) ?>><?= safe_html((string)($p['title_html'] ?? ''), ['br','strong','b','em','i']) ?></h3>
+            <p class="prog-subtitle"<?= edit_attrs('programs.items.' . $i . '.subtitle', 'text', 'Subtítulo programa ' . ($i + 1)) ?>><?= e($p['subtitle'] ?? '') ?></p>
 
             <ul class="prog-list">
-              <?php foreach (($p['bullets'] ?? []) as $li): ?>
-                <li><?= e($li) ?></li>
+              <?php foreach (($p['bullets'] ?? []) as $j => $li): ?>
+                <li<?= edit_attrs('programs.items.' . $i . '.bullets.' . $j, 'text', 'Bullet programa ' . ($i + 1) . '.' . ($j + 1)) ?>><?= e($li) ?></li>
               <?php endforeach; ?>
             </ul>
 
-            <div class="prog-result">
+            <div class="prog-result"<?= edit_attrs('programs.items.' . $i . '.result_html', 'html', 'Resultado programa ' . ($i + 1)) ?>>
               <?= safe_html((string)($p['result_html'] ?? ''), ['strong','b','em','i','br']) ?>
             </div>
 
-            <a href="<?= e($cta['url'] ?? wa_url($wa)) ?>" target="<?= e($cta['target'] ?? '_blank') ?>" class="prog-btn"><?= e($cta['text'] ?? '') ?></a>
+            <?php $progCtaUrl = (string)($cta['url'] ?? wa_url($wa)); ?>
+            <?php if ($progCtaUrl !== '#' && !empty($cta['text'])): ?>
+              <a href="<?= e($progCtaUrl) ?>" target="<?= e($cta['target'] ?? $blankTarget) ?>" class="prog-btn"<?= edit_attrs('programs.items.' . $i . '.cta.text', 'link', 'Botón programa ' . ($i + 1), ['data-edit-url-path' => 'programs.items.' . $i . '.cta.url']) ?>><?= e($cta['text']) ?></a>
+            <?php endif; ?>
           </article>
         <?php endforeach; ?>
 
@@ -430,6 +525,9 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
     })();
   </script>
 
+  <script>
+    window.EDITOR_PREVIEW = <?= $isEditorPreview ? 'true' : 'false' ?>;
+  </script>
 
   <script>
     (function contadorComunidad() {
@@ -473,7 +571,9 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
 
 
   <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <?php if (!empty($siteAssets['bootstrap_js'])): ?>
+  <script src="<?= e($siteAssets['bootstrap_js']) ?>"></script>
+  <?php endif; ?>
 
   <!-- Script opcional: pause flip al pasar el mouse -->
   <script>
@@ -509,6 +609,7 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
   <script>
     /* ===== Autoscroll 1 viewport (delay 3s, duración 1600ms, con easing configurable) ===== */
     (function() {
+      if (window.EDITOR_PREVIEW) return;
       const root = document.documentElement;
       root.style.scrollBehavior = 'auto';
       root.style.overflowAnchor = 'none';
@@ -568,13 +669,17 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
       if (!root) return;
 
       const featured = root.querySelector('.ps-featured');
+      if (!featured) return;
       const card = featured.querySelector('.ba-card');
+      if (!card) return;
       const img = card.querySelector('.ba-img');
       const flash = card.querySelector('.ba-flash');
       const badge = card.querySelector('.ba-badge');
       const btnToggle = featured.querySelector('[data-action="toggle-ba"]');
 
       const meta = root.querySelector('#psMeta');
+
+      if (!featured || !card || !img || !flash || !badge) return;
 
       let showingAfter = false;
 
@@ -584,16 +689,20 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
 
         showingAfter = false;
         img.src = beforeSrc;
-        img.alt = `Transformación de ${name} - Antes`;
-        badge.textContent = 'Antes';
-        btnToggle.textContent = <?= json_encode($soc['featured']['toggle_button_text'] ?? 'Ver transformación') ?>;
+        img.alt = templateText(<?= json_encode($soc['featured_alt_template'] ?? '') ?>, {
+          name,
+          state: <?= json_encode($socBeforeLabel) ?>
+        });
+        badge.textContent = <?= json_encode($socBeforeLabel) ?>;
+        if (btnToggle) btnToggle.textContent = <?= json_encode($soc['featured']['toggle_button_text'] ?? '') ?>;
 
         if (meta) {
+          meta.dataset.name = name;
           meta.innerHTML = `${name} — ${escapeHtml(story)}`;
         }
       }
 
-      btnToggle.addEventListener('click', () => {
+      btnToggle?.addEventListener('click', () => {
         const beforeSrc = card.dataset.before;
         const afterSrc = card.dataset.after;
 
@@ -603,16 +712,20 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
 
         showingAfter = !showingAfter;
         img.src = showingAfter ? afterSrc : beforeSrc;
-        badge.textContent = showingAfter ? 'Después' : 'Antes';
-        btnToggle.textContent = showingAfter ? <?= json_encode($soc['featured']['toggle_button_text_alt'] ?? 'Ver antes') ?> : <?= json_encode($soc['featured']['toggle_button_text'] ?? 'Ver transformación') ?>;
+        img.alt = templateText(<?= json_encode($soc['featured_alt_template'] ?? '') ?>, {
+          name: meta?.dataset.name || <?= json_encode($socDefaultName) ?>,
+          state: showingAfter ? <?= json_encode($socAfterLabel) ?> : <?= json_encode($socBeforeLabel) ?>
+        });
+        badge.textContent = showingAfter ? <?= json_encode($socAfterLabel) ?> : <?= json_encode($socBeforeLabel) ?>;
+        if (btnToggle) btnToggle.textContent = showingAfter ? <?= json_encode($soc['featured']['toggle_button_text_alt'] ?? '') ?> : <?= json_encode($soc['featured']['toggle_button_text'] ?? '') ?>;
       });
 
       root.querySelectorAll('.ps-tile').forEach(tile => {
         tile.addEventListener('click', () => {
           const beforeSrc = tile.dataset.before;
           const afterSrc = tile.dataset.after;
-          const name = tile.dataset.name || 'Historia';
-          const story = tile.dataset.story || 'Transformación real con acompañamiento.';
+          const name = tile.dataset.name || <?= json_encode($socDefaultName) ?>;
+          const story = tile.dataset.story || <?= json_encode($socDefaultStory) ?>;
 
           flash.classList.remove('do-flash');
           void flash.offsetWidth;
@@ -634,9 +747,13 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
         setFeaturedFromData({
           beforeSrc: firstTile.dataset.before,
           afterSrc: firstTile.dataset.after,
-          name: firstTile.dataset.name || 'Historia',
-          story: firstTile.dataset.story || 'Transformación real con acompañamiento.'
+          name: firstTile.dataset.name || <?= json_encode($socDefaultName) ?>,
+          story: firstTile.dataset.story || <?= json_encode($socDefaultStory) ?>
         });
+      }
+
+      function templateText(template, vars) {
+        return String(template).replace(/\{([^}]+)\}/g, (_, key) => vars[key] ?? '');
       }
 
       function escapeHtml(str) {
@@ -654,12 +771,15 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
 
   <script>
     (function loadInstagramEmbedOnce() {
+      const embedSrc = <?= json_encode($siteAssets['instagram_embed_js'] ?? '') ?>;
+      if (window.EDITOR_PREVIEW) return;
+      if (!embedSrc) return;
       if (document.querySelector('script[data-ig-embed]')) return;
 
       const s = document.createElement('script');
       s.async = true;
       s.defer = true;
-      s.src = 'https://www.instagram.com/embed.js';
+      s.src = embedSrc;
       s.setAttribute('data-ig-embed', '1');
       document.body.appendChild(s);
 
@@ -681,6 +801,121 @@ $counterThreshold = (float)($counter['threshold'] ?? 0.35);
       });
     });
   </script>
+
+  <?php if ($isEditorPreview): ?>
+  <script>
+    (function editorBridge() {
+      const editableSelector = '[data-edit-path]';
+      const style = document.createElement('style');
+      style.textContent = `
+        ${editableSelector}{ outline:1px dashed rgba(236,72,153,.55); outline-offset:4px; cursor:pointer; transition:outline-color .15s ease, box-shadow .15s ease; }
+        ${editableSelector}:hover{ outline:2px solid #ec4899; box-shadow:0 0 0 6px rgba(236,72,153,.16); }
+        [data-editor-selected]{ outline:3px solid #22c55e !important; box-shadow:0 0 0 8px rgba(34,197,94,.2) !important; }
+        [contenteditable="true"]{ cursor:text; }
+      `;
+      document.head.appendChild(style);
+
+      let selected = null;
+      const parentWindow = window.parent;
+
+      const metaFrom = el => ({
+        path: el.dataset.editPath || '',
+        type: el.dataset.editType || 'text',
+        label: el.dataset.editLabel || el.dataset.editPath || '',
+        urlPath: el.dataset.editUrlPath || '',
+        altPath: el.dataset.editAltPath || '',
+        afterPath: el.dataset.editAfterPath || '',
+        posterPath: el.dataset.editPosterPath || '',
+        namePath: el.dataset.editNamePath || '',
+        storyPath: el.dataset.editStoryPath || '',
+        stylePath: el.dataset.editStylePath || ''
+      });
+
+      const valueFrom = el => {
+        const type = el.dataset.editType || 'text';
+        if (type === 'html') return el.innerHTML.trim();
+        if (type === 'image' || type === 'video') return el.getAttribute('src') || '';
+        return el.innerText.trim();
+      };
+
+      const select = el => {
+        selected?.removeAttribute('data-editor-selected');
+        selected = el;
+        selected.setAttribute('data-editor-selected', '1');
+        parentWindow.postMessage({ source: 'zandy-editor', type: 'selected', meta: metaFrom(el) }, '*');
+      };
+
+      document.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', e => e.preventDefault(), true);
+      });
+
+      document.querySelectorAll(editableSelector).forEach(el => {
+        const type = el.dataset.editType || 'text';
+        if (type === 'text' || type === 'html') {
+          el.contentEditable = 'true';
+          el.spellcheck = true;
+          el.addEventListener('input', () => {
+            parentWindow.postMessage({
+              source: 'zandy-editor',
+              type: 'changed',
+              path: el.dataset.editPath,
+              value: valueFrom(el)
+            }, '*');
+          });
+        }
+        el.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          select(el);
+        }, true);
+      });
+
+      const setElementValue = (el, value) => {
+        const type = el.dataset.editType || 'text';
+        if (type === 'html') el.innerHTML = value;
+        else if (type === 'image' || type === 'video') el.setAttribute('src', value);
+        else el.innerText = value;
+      };
+
+      window.addEventListener('message', event => {
+        const msg = event.data || {};
+        if (msg.source !== 'zandy-parent') return;
+
+        if (msg.type === 'apply') {
+          document.querySelectorAll(editableSelector).forEach(el => {
+            if (el.dataset.editPath === msg.path) setElementValue(el, msg.value);
+            if (el.dataset.editUrlPath === msg.path) el.setAttribute('href', msg.value);
+            if (el.dataset.editAltPath === msg.path) el.setAttribute('alt', msg.value);
+            if (el.dataset.editPosterPath === msg.path) el.setAttribute('poster', msg.value);
+          });
+        }
+
+        if (msg.type === 'setting') {
+          if (msg.path === 'assets.background_portada') document.documentElement.style.setProperty('--portada-bg', `url('${msg.value}')`);
+          if (msg.path === 'assets.background_portada_mobile') document.documentElement.style.setProperty('--portada-bg-mobile', `url('${msg.value}')`);
+          if (msg.path === 'assets.background_community') document.documentElement.style.setProperty('--community-bg', `url('${msg.value}')`);
+          if (msg.path === 'site.title') document.title = msg.value;
+        }
+
+        if (msg.type === 'scroll') {
+          document.querySelector(msg.selector)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      const postReady = () => {
+        parentWindow.postMessage({
+          source: 'zandy-editor',
+          type: 'ready',
+          count: document.querySelectorAll(editableSelector).length
+        }, '*');
+      };
+
+      postReady();
+      window.addEventListener('load', () => setTimeout(postReady, 80), { once: true });
+      setTimeout(postReady, 350);
+    })();
+  </script>
+  <?php endif; ?>
 
 </body>
 </html>

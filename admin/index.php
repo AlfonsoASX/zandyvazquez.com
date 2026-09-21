@@ -70,7 +70,7 @@ $brand = [
     </nav>
 
     <div class="mt-auto pt-4">
-      <a href="logout.php" class="btn btn-outline-light w-100">Salir</a>
+      <a href="admin/logout.php" class="btn btn-outline-light w-100">Salir</a>
     </div>
   </aside>
 
@@ -107,20 +107,6 @@ $brand = [
               Sube imágenes y videos y copia sus URLs para usarlos en el contenido.
             </p>
             <a href="media.php" class="btn btn-outline-secondary">Gestionar archivos</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-12">
-        <div class="card shadow-sm">
-          <div class="card-body">
-            <h6 class="card-title">Estado del sistema</h6>
-            <ul class="small text-muted mb-0">
-              <li>Contenido: <code>/content/home.json</code></li>
-              <li>Backups automáticos: <code>/content/backups/</code></li>
-              <li>Uploads: <code>/uploads/</code></li>
-              <li>Usuario activo: <?= e($_SESSION['user']['username'] ?? 'admin') ?></li>
-            </ul>
           </div>
         </div>
       </div>

@@ -1,7 +1,13 @@
 {
     "site": {
         "lang": "es",
-        "title": "Coaching Center — Zandy Vázquez"
+        "title": "Coaching Center — Zandy Vázquez",
+        "assets": {
+            "bootstrap_css": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+            "fontawesome_css": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css",
+            "bootstrap_js": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js",
+            "instagram_embed_js": "https://www.instagram.com/embed.js"
+        }
     },
     "whatsapp": {
         "phone_e164": "+524772866379",
@@ -11,13 +17,17 @@
     },
     "assets": {
         "logo_hero": "assets/logo.png",
-        "logo_portada": "assets/logo2.png"
+        "logo_portada": "assets/logo2.png",
+        "background_portada": "assets/fondoZandy.png",
+        "background_portada_mobile": "assets/fondoZandyResponsive.png",
+        "background_community": "assets/fondoSolo.png"
     },
     "intro_hero": {
         "enabled": true,
         "section_id": "intro-hero",
         "logo_src": "assets/logo.png",
-        "logo_alt": "Logotipo de la marca"
+        "logo_alt": "Logotipo de la marca",
+        "aria_label": "Portada con logotipo centrado"
     },
     "portada": {
         "section_id": "portada-hero",
@@ -25,13 +35,15 @@
         "logo_alt": "Logotipo de la marca",
         "logo_width_percent": 50,
         "h1": "Transforma tu cuerpo y tu mente con Zandy Vázquez.",
-        "p": "Alcanza tus metas de salud física y paz mental. A través de mis programas de \nbienestar y entrenamiento diseñados específicamente para mujeres.",
+        "p": "Alcanza tus metas de salud física y paz mental. A través de mis programas \nde bienestar y entrenamiento diseñados específicamente para mujeres.",
         "cta": {
             "text": "¡Empieza tu cambio ahora!",
             "url": "https://wa.me/524772866379?text=Hola%2C%20quiero%20iniciar%20mi%20transformaci%C3%B3n%20y%20recibir%20informaci%C3%B3n%20sobre%20los%20programas%20de%20Zandy%20Coach",
             "target": "_blank"
         },
-        "note": "Ingresa haciendo clic en el botón de arriba, te veo al otro lado."
+        "note": "Ingresa haciendo clic en el botón de arriba, te veo al otro lado.",
+        "logo": "assets/logo2.png",
+        "aria_label": "Portada Zandy"
     },
     "about": {
         "section_class": "pqz-section",
@@ -65,6 +77,14 @@
         }
     },
     "social_proof": {
+        "aria_label": "Historias de éxito",
+        "before_label": "Antes",
+        "after_label": "Después",
+        "tile_aria_template": "Transformación de {name} (tocar para ver después)",
+        "tile_alt_template": "{name}_antes",
+        "featured_alt_template": "Transformación de {name} - {state}",
+        "default_name": "Historia",
+        "default_story": "Transformación real con acompañamiento.",
         "section_id": "prueba-social",
         "featured": {
             "title": "Historias reales, resultados increíbles",
@@ -114,6 +134,12 @@
         ]
     },
     "community": {
+        "aria_label": "Comunidad Zandy",
+        "videos": {
+            "aria_label": "Videos de entrenamiento",
+            "title": "Así se vive el entrenamiento",
+            "subtitle": "Rutinas reales, técnica segura y ambiente exclusivo para mujeres."
+        },
         "section_id": "comunidad",
         "headline_html": "ÚNETE A NUESTRA COMUNIDAD DE MÁS DE<br><span id=\"counter\" class=\"counter\">0</span><br>MUJERES TRANSFORMADAS",
         "counter": {
@@ -160,7 +186,7 @@
             "card": {
                 "video_badge": "Comunidad",
                 "video_src": "assets/video2.mp4",
-                "video_poster": "assets/sucursal-presitas.jpg",
+                "video_poster": "assets/sucursal-presitas.jpeg",
                 "title": "Centro Presitas",
                 "schedule_html": "<strong>Horarios:</strong><br> Lunes, Martes, Miércoles y Viernes <br> 9:20 am · 7:40 am · 6:20 pm y 7:40 pm<br> Jueves <br> 8:20 am y 7:40 pm",
                 "address": "Presa La Llave 104, Las Presitas del Consuelo, León, Gto.",
@@ -207,22 +233,23 @@
         }
     ],
     "programs": {
+        "aria_label": "Programas de Zandy",
         "section_id": "programas",
         "kicker": "Elige cómo quieres trabajar con Zandy",
         "title": "Programas pensados para tu cuerpo, tu mente y tu estilo de vida",
-        "intro": "No son retos de moda. Son programas reales de entrenamiento y nutrición\n          que se adaptan a ti, para que puedas ver resultados y sostenerlos en el tiempo.",
+        "intro": "No son retos de moda. Son programas reales de entrenamiento y nutrición\nque se adaptan a ti, para que puedas ver resultados y sostenerlos en el tiempo.",
         "items": [
             {
-                "key": "online_full",
                 "badge": {
                     "text": "En línea",
                     "style": "online"
                 },
-                "tag": "Más popular",
                 "image": {
                     "src": "assets/prog-online.jpg",
-                    "alt": "Entrenamiento en línea con Zandy"
+                    "alt": "Programa de nutrición y entrenamiento en línea"
                 },
+                "key": "online_full",
+                "tag": "Más popular",
                 "title_html": "Nutrición + Entrenamiento en línea<br><br>$749.00 - mensual",
                 "subtitle": "Glúteos más firmes y abdomen más plano sin salir de casa.",
                 "bullets": [
@@ -241,15 +268,15 @@
                 }
             },
             {
-                "key": "online_training",
                 "badge": {
                     "text": "Solo entrenamiento",
                     "style": "presencial"
                 },
                 "image": {
                     "src": "assets/presencial.jpg",
-                    "alt": "Entrenamiento presencial exclusivo para mujeres"
+                    "alt": "Entrenamiento en línea para mujeres"
                 },
+                "key": "online_training",
                 "title_html": "Entrenamiento en línea solo para mujeres<br><br>$399.00 - mensual",
                 "subtitle": "Entrena desde casa y a tu ritmo, con Zandy.",
                 "bullets": [
@@ -264,18 +291,19 @@
                     "text": "Quiero entrenar desde casa",
                     "url": "https://wa.me/524772866379?text=Hola%2C%20quiero%20iniciar%20mi%20transformaci%C3%B3n%20a%20trav%C3%A9s%20del%20programa%20desde%20casa",
                     "target": "_blank"
-                }
+                },
+                "tag": ""
             },
             {
-                "key": "nutrition",
                 "badge": {
                     "text": "Nutrición",
                     "style": "nutri"
                 },
                 "image": {
                     "src": "assets/prog-nutricion.jpg",
-                    "alt": "Consultas de nutrición con Zandy"
+                    "alt": "Consulta de nutrición personalizada"
                 },
+                "key": "nutrition",
                 "title_html": "Consultas de nutrición en linea o presencial <br><br>$499.00 - mensual",
                 "subtitle": "Come rico, mejora tu energía y cuida tu salud sin dietas extremas.",
                 "bullets": [
@@ -289,12 +317,20 @@
                     "text": "Quiero agendar una consulta",
                     "url": "https://wa.me/524772866379?text=Hola%2C%20quiero%20una%20consulta%20de%20nutrici%C3%B3n",
                     "target": "_blank"
-                }
+                },
+                "tag": ""
             }
-        ]
+        ],
+        "description": ""
     },
     "scripts": {
         "keep_existing": true,
         "notes": "La idea es NO editar tus scripts desde el panel. Solo contenido y assets."
+    },
+    "ui": {
+        "close_modal_label": "Cerrar",
+        "external_link_rel": "noopener",
+        "blank_target": "_blank",
+        "close_modal_text": "&times;"
     }
 }

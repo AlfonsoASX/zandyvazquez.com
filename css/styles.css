@@ -109,8 +109,17 @@ html {
 /* Fondo cover alineado a la derecha */
 .portada-hero {
   background:
-    url('../assets/fondoZandy.png') right center / cover no-repeat #000;
+    var(--portada-bg) right center / cover no-repeat #000;
   background-attachment: fixed;
+}
+
+/* Solución para iPhone/iPad */
+@media (hover: none) and (pointer: coarse) {
+    .portada-hero {
+        background-attachment: scroll !important;
+        background-size: cover; /* Asegura que cubra el área */
+        background-position: center; /* Centra la imagen */
+    }
 }
 
 /* Overlay suave para dar contraste al texto (opcional pero recomendado) */
@@ -174,7 +183,7 @@ html {
 @media (max-width: 768px) {
   .portada-hero {
     /* Cambiamos a la imagen recortada que empuja más a la derecha */
-    background-image: url('../assets/fondoZandyResponsive.png');
+    background-image: var(--portada-bg-mobile);
     background-position: right center;
     /* mantenemos foco a la derecha */
   }
@@ -513,7 +522,7 @@ html {
   color: #0e0e11;
   /* Fondo: paisaje verde (usa tu imagen) con overlay suave */
   background: linear-gradient(90deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .25) 35%, rgba(0, 0, 0, 0) 65%),
-    url('../assets/fondoSolo.png') center / cover no-repeat;
+    var(--community-bg) center / cover no-repeat;
 }
 
 .comunidad-wrap {
@@ -789,8 +798,6 @@ html {
   position: relative;
   padding: clamp(72px, 10vw, 104px) 0;
   background-color: #eee;
-  /* background: url('../assets/fondoSolo.png') center center / cover no-repeat #000;
-  background-attachment: fixed; */
   color: #f7f7fb;
   overflow: hidden;
   /* para que el overlay no se salga */
@@ -1132,7 +1139,8 @@ html {
   /* deja espacio para el badge */
   border-radius: 18px;
   overflow: hidden;
-  max-height: 180px;
+  aspect-ratio: 16 / 10;
+  background: rgba(255, 255, 255, .08);
 }
 
 .prog-media img {

@@ -19,20 +19,62 @@ if (!csrf_verify($_POST['csrf'] ?? '')) {
 
 $root = dirname(__DIR__);
 $homePath = $root . '/content/home.json';
-$backupDir = $root . '/content/backups';
 
 // Lee el JSON actual (para no perder claves no editadas desde el panel)
 $current = read_json($homePath);
 
-// Toma sólo las secciones que edita el panel actual
-$incoming = [
-  'portada' => $_POST['portada'] ?? [],
-  'about' => [
-    'benefits' => $_POST['about']['benefits'] ?? [],
-  ],
-  'community' => $_POST['community'] ?? [],
-  'programs' => $_POST['programs'] ?? [],
+if (isset($_POST['payload_json'])) {
+  header('Content-Type: application/json; charset=utf-8');
+
+  try {
+    $payload = json_decode((string)$_POST['payload_json'], true, 512, JSON_THROW_ON_ERROR);
+  } catch (Throwable $e) {
+    http_response_code(400);
+    echo json_encode(['ok' => false, 'error' => 'JSON inválido: ' . $e->getMessage()]);
+    exit;
+  }
+
+  if (!is_array($payload)) {
+    http_response_code(400);
+    echo json_encode(['ok' => false, 'error' => 'El payload no es un objeto JSON válido.']);
+    exit;
+  }
+
+  backup_json($homePath);
+  $ok = write_json($homePath, deep_trim($payload));
+
+  if (!$ok) {
+    http_response_code(500);
+    echo json_encode(['ok' => false, 'error' => 'No se pudo guardar el archivo. Revisa permisos en /content/.']);
+    exit;
+  }
+
+  echo json_encode(['ok' => true, 'message' => 'Cambios guardados correctamente.']);
+  exit;
+}
+
+// Toma las secciones editables sin destruir claves no presentes en el formulario.
+$editableSections = [
+  'site',
+  'whatsapp',
+  'assets',
+  'ui',
+  'intro_hero',
+  'portada',
+  'about',
+  'social_proof',
+  'community',
+  'locations',
+  'programs',
+  'scripts',
 ];
+
+$incoming = [];
+foreach ($editableSections as $section) {
+  if (isset($_POST[$section]) && is_array($_POST[$section])) {
+    $incoming[$section] = $_POST[$section];
+  }
+}
 
 // Normaliza/limpia (evita inyecciones y basura)
 // Nota: permitimos texto libre; el render en index.php ya sanitiza HTML donde corresponde.
@@ -81,35 +123,14 @@ if ($errors) {
 
 // Merge sin destruir el resto del JSON
 $merged = $current;
-
-// Portada
-if (!isset($merged['portada']) || !is_array($merged['portada'])) $merged['portada'] = [];
-$merged['portada'] = array_replace_recursive($merged['portada'], $incoming['portada']);
-
-// About.benefits
-if (!isset($merged['about']) || !is_array($merged['about'])) $merged['about'] = [];
-if (!isset($merged['about']['benefits']) || !is_array($merged['about']['benefits'])) $merged['about']['benefits'] = [];
-$merged['about']['benefits'] = $incoming['about']['benefits'];
-
-// Community
-if (!isset($merged['community']) || !is_array($merged['community'])) $merged['community'] = [];
-$merged['community'] = array_replace_recursive($merged['community'], $incoming['community']);
-
-// Programs
-if (!isset($merged['programs']) || !is_array($merged['programs'])) $merged['programs'] = [];
-$merged['programs'] = array_replace_recursive($merged['programs'], $incoming['programs']);
-
-// Asegura backup dir
-if (!is_dir($backupDir)) {
-  @mkdir($backupDir, 0775, true);
+foreach ($incoming as $section => $values) {
+  if (!isset($merged[$section]) || !is_array($merged[$section])) {
+    $merged[$section] = [];
+  }
+  $merged[$section] = array_replace_recursive($merged[$section], $values);
 }
 
-// Backup del archivo actual ANTES de guardar
-if (is_file($homePath)) {
-  $ts = date('Ymd-His');
-  $backupPath = $backupDir . '/home-' . $ts . '.json';
-  @copy($homePath, $backupPath);
-}
+backup_json($homePath);
 
 // Guarda JSON pretty
 $ok = write_json($homePath, $merged);

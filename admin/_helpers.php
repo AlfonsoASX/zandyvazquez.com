@@ -92,6 +92,21 @@ function write_json(string $path, array $data): bool {
   return @rename($tmp, $path);
 }
 
+function backup_json(string $path): ?string {
+  if (!is_file($path)) return null;
+
+  $dir = dirname($path) . '/backups';
+  if (!is_dir($dir)) {
+    @mkdir($dir, 0775, true);
+  }
+
+  $name = pathinfo($path, PATHINFO_FILENAME);
+  $ts = date('Ymd-His');
+  $backupPath = $dir . '/' . $name . '-' . $ts . '.json';
+
+  return @copy($path, $backupPath) ? $backupPath : null;
+}
+
 /**
  * Deep trim (limpia strings en arrays anidados)
  */

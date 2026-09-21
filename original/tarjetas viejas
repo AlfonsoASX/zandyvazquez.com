@@ -1,0 +1,113 @@
+<!-- Tarjetas de ubicaciones -->
+      <div class="comunidad-cards">
+
+        <!-- Centro 1 – Torres Landa -->
+        <article class="com-card">
+          <div class="com-badge">Sucursal Torres Landa</div>
+
+          <div class="com-media">
+            <img src="assets/sucursal-torres.jpg" alt="Sucursal Torres Landa" class="com-photo">
+            <img src="assets/logo.png" alt="" class="com-icon" aria-hidden="true">
+          </div>
+
+          <h3 class="com-title">Centro Torres Landa</h3>
+          <!-- <p class="com-highlight">
+            Entrenamiento exclusivo para mujeres. Glúteo más grande y abdomen más plano.
+          </p> -->
+
+          <ul class="com-meta">
+
+            <li><strong>Horarios:</strong><br> Lunes, Martes, Miércoles y Viernes: <br>8:20 am · 6:20 pm y 7:40 pm <br>Jueves <br> 8:20 am y 6:40 pm</li>
+          </ul>
+
+          <p class="com-address">
+            Torres Landa #4202, Col. Azteca, León, Gto.
+          </p>
+
+          <div class="com-actions">
+            <a href="https://maps.app.goo.gl/VQM7sp8H5c6CA4Lm6?g_st=com.google.maps.preview.copy"
+              target="_blank" rel="noopener"
+              class="com-btn com-btn-primary">
+              Ver en Maps
+            </a>
+            <!-- <button class="com-btn com-btn-primary" type="button" data-modal="modal-torres">
+              Ver detalles
+            </button> -->
+          </div>
+        </article>
+
+        <!-- Centro 2 – Presitas -->
+        <article class="com-card">
+          <div class="com-badge">Sucursal Presitas</div>
+
+          <div class="com-media">
+            <img src="assets/sucursal-presitas.jpeg" alt="Sucursal Presitas" class="com-photo">
+            <img src="assets/logo.png" alt="" class="com-icon" aria-hidden="true">
+          </div>
+
+          <h3 class="com-title">Centro Presitas</h3>
+          <!-- <p class="com-highlight">
+            Clases grupales para principiantes y avanzadas. Tonificación y pérdida de grasa.
+          </p> -->
+
+          <ul class="com-meta">
+
+            <li><strong>Horarios:</strong><br> Lunes, Martes, Miércoles y Viernes <br> 9:20 am · 7:40 am · 6:20 pm y 7:40 pm
+              <br> Jueves <br> 8:20 am y 7:40 pm
+            </li>
+          </ul>
+
+          <p class="com-address">
+            Presa La Llave 104, Las Presitas del Consuelo, León, Gto.
+          </p>
+
+          <div class="com-actions">
+            <a href="https://maps.app.goo.gl/7Vxo4fMDKa5k3VNf6"
+              target="_blank" rel="noopener"
+              class="com-btn com-btn-primary">
+              Ver en Maps
+            </a>
+            <!-- <button class="com-btn com-btn-primary" type="button" data-modal="modal-presitas">
+              Ver detalles
+            </button> -->
+          </div>
+        </article>
+
+        <!-- Centro 3 – Villas de San Juan -->
+        <article class="com-card">
+          <div class="com-badge">Sucursal Villas de San Juan</div>
+
+          <div class="com-media">
+            <img src="assets/sucursal-villas.jpg" alt="Sucursal Villas de San Juan" class="com-photo">
+            <img src="assets/logo.png" alt="" class="com-icon" aria-hidden="true">
+          </div>
+
+          <h3 class="com-title">Centro Villas de San Juan</h3>
+          <!-- <p class="com-highlight">
+            Enfoque en glúteo y abdomen. Entrenamiento seguro solo para mujeres.
+          </p> -->
+
+          <ul class="com-meta">
+            <!-- <li><strong>Precios:</strong> $590/mes · $175/semana · $50 inscripción · $400 nutrición</li> -->
+            <li><strong>Horarios:</strong> <br>Lunes a Viernes <br> 8:20 am y 6:40 pm </li>
+          </ul>
+
+          <p class="com-address">
+            Blvd. Villas de San Juan #1120, León, Gto.
+          </p>
+
+          <div class="com-actions">
+            <a href="https://maps.app.goo.gl/TYhmG5oTRdUzC66x8?g_st=com.google.maps.preview.copy"
+              target="_blank" rel="noopener"
+              class="com-btn com-btn-primary">
+              Ver en Maps
+            </a>
+            <!-- <button class="com-btn com-btn-primary" type="button" data-modal="modal-villas">
+              Ver detalles
+            </button> -->
+          </div>
+        </article>
+
+      </div><!-- /.comunidad-cards -->
+    </div><!-- /.comunidad-wrap -->
+  </section>

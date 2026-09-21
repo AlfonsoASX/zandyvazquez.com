@@ -14,9 +14,9 @@ declare(strict_types=1);
 return [
   // Usuario 1 (ejemplo)
   'admin' => [
-    'username' => 'admin',
+    'username' => 'zandyvazquez',
     // Cambia este hash por uno tuyo
-    'password_hash' => '$2y$10$wO9R2p8m0w2lKZKfKxP9yOZ4u6g1o2zN7c0Qp8x3fQyQd0xZQe8bG',
+    'password_hash' => '$2y$12$KRjMOIpwE00BmdlDpL0HGuSUf81aqDCeWAcv9sXmy9RS2E0nfjs3m',
     'role' => 'admin',
     'is_enabled' => true,
   ],
